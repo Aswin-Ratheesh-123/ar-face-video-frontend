@@ -1,0 +1,64 @@
+.scanner-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #020617, #0f172a);
+    color: #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 40px;
+}
+
+.scanner-title {
+    font-size: 28px;
+    font-weight: bold;
+    color: #38bdf8;
+}
+
+.scanner-subtitle {
+    font-size: 14px;
+    margin-bottom: 20px;
+    color: #cbd5f5;
+}
+
+.camera-box {
+    border: 3px solid #38bdf8;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.scan-btn {
+    padding: 12px 28px;
+    font-size: 16px;
+    background-color: #38bdf8;
+    color: #020617;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.2s, background-color 0.2s;
+}
+
+.scan-btn:hover {
+    background-color: #0ea5e9;
+    transform: scale(1.05);
+}
+
+.scan-btn:disabled {
+    background-color: #64748b;
+    cursor: not-allowed;
+}
+
+.status-text {
+    margin-top: 15px;
+    font-size: 15px;
+}
+
+.result-box {
+    margin-top: 20px;
+    padding: 15px 25px;
+    background-color: #020617;
+    border-radius: 8px;
+    border: 1px solid #38bdf8;
+    text-align: center;
+}

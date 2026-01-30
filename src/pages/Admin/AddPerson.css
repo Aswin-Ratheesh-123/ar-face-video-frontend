@@ -1,0 +1,51 @@
+.add-person-container {
+  max-width: 500px;
+  margin: 40px auto;
+  padding: 25px;
+  background-color: #0f172a;
+  border-radius: 8px;
+  color: #e5e7eb;
+}
+
+.add-person-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.add-person-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.add-person-form input[type="text"],
+.add-person-form input[type="file"] {
+  padding: 8px;
+  border-radius: 4px;
+  border: none;
+}
+
+.add-person-form label {
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.add-person-form button {
+  margin-top: 15px;
+  padding: 10px;
+  background-color: #38bdf8;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.add-person-form button:disabled {
+  background-color: #64748b;
+}
+
+.error-text {
+  color: #f87171;
+  font-size: 14px;
+  text-align: center;
+}
