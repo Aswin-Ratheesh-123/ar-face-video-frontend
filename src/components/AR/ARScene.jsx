@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+/*import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
 const ARScene = ({ videoUrl }) => {
@@ -90,4 +90,53 @@ const ARScene = ({ videoUrl }) => {
   return <div ref={mountRef} style={{ width: "100vw", height: "100vh" }} />;
 };
 
+export default ARScene;*/
+import { useEffect, useRef } from "react";
+import * as THREE from "three";
+
+const ARScene = ({ videoUrl }) => {
+  const mountRef = useRef(null);
+
+  useEffect(() => {
+    let scene, camera, renderer;
+    let animationId;
+
+    scene = new THREE.Scene();
+
+    camera = new THREE.PerspectiveCamera(
+      75,
+      window.innerWidth / window.innerHeight,
+      0.1,
+      1000
+    );
+    camera.position.z = 5;
+
+    renderer = new THREE.WebGLRenderer({ alpha: true });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+
+    // ✅ STORE REF LOCALLY
+    const mount = mountRef.current;
+    mount.appendChild(renderer.domElement);
+
+    const animate = () => {
+      animationId = requestAnimationFrame(animate);
+      renderer.render(scene, camera);
+    };
+    animate();
+
+    return () => {
+      cancelAnimationFrame(animationId);
+      renderer.dispose();
+
+      // ✅ USE LOCAL VARIABLE
+      if (mount && renderer.domElement) {
+        mount.removeChild(renderer.domElement);
+      }
+    };
+  }, []);
+
+  return <div ref={mountRef} style={{ width: "100vw", height: "100vh" }} />;
+};
+
 export default ARScene;
+
